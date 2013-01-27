@@ -5,7 +5,7 @@
 
  * [[LMD config]] - all-in-one example
  * [[Supported modules]] - what kind of modules can LMD use
- * [[AMD modules]] - how to pure AMD/RequireJS modules in LMD (how to migrate)
+ * [[AMD modules]] - how to use AMD/RequireJS modules in LMD (how to migrate)
  * [[Adopting modules]] - how to add 3-party module, like jQuery or Backbone
  * [[LMD dir structure]] - what is in the `.lmd` dir
 
