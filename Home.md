@@ -1,1 +1,35 @@
-Welcome to the lmd wiki!
+ * [[Getting started]]
+ * [Plugins references with examples](https://github.com/azproduction/lmd#lmd-plugins)
+
+## Configure
+
+ * [[LMD config]] - all-in-one example
+ * [[Supported modules]] - what kind of modules can LMD use
+ * [[AMD modules]] - how to pure AMD/RequireJS modules in LMD (how to migrate)
+ * [[Adopting modules]] - how to add 3-party module, like jQuery or Backbone
+ * [[LMD dir structure]] - what is in the `.lmd` dir
+
+## Add features
+
+ * [[Off-package modules]] - how to use modules located on the server
+ * [[LocalStorage cache]] - how to add bullet-proof cache
+ * [[Loading custom JS CSS files]] - how to load custom JavaScript or CSS file
+ * [[Shortcuts]] - how to use short names/synonyms for modules
+ * [[Workers and Node]] - how to run LMD build as Worker or Node.js script
+
+## Build
+ 
+ * [[CLI]] - LMD command line interface
+ * [[LMD API]] - Building from Node.js
+ * [Grunt.js LMD plugin](https://github.com/azproduction/grunt-lmd)
+
+## Maintain
+
+ * [[SourceMap]]
+ * [[Analytics and Code coverage]]
+
+## Create own LMD plugin
+
+ * [[User-made plugins]] - how to add custom feature to LMD, like font loader
+ * [[LMD Plugins overview]] - basis of LMD plugins: plugin format, sandbox structure and preprocessors
+ * [[List of internal LMD events]] - list of events that LMD plugins uses to communicate
