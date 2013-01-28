@@ -3,7 +3,7 @@
 
 ## See examples
 
- * [Demos](https://github.com/azproduction/lmd/tree/master/examples/demos) - few examples made with LMD. For example, using [Backbone.js](https://github.com/azproduction/lmd/tree/master/examples/demos/backbone_lmd)
+ * [Demos](https://github.com/azproduction/lmd/tree/master/examples/demos) - few demo applications made with LMD. For example, using [Backbone.js](https://github.com/azproduction/lmd/tree/master/examples/demos/backbone_lmd)
  * [Plugins](https://github.com/azproduction/lmd/tree/master/examples/plugins) - examples for all LMD plugins. See to know how to use them.
  * [Features](https://github.com/azproduction/lmd/tree/master/examples/features) - examples for special LMD features such as [interpolation](https://github.com/azproduction/lmd/tree/master/examples/features/interpolation), [glob](https://github.com/azproduction/lmd/tree/master/examples/features/glob) and more
 
