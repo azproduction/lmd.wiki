@@ -1,5 +1,3 @@
-## AMD modules (RequireJS)
-
  - Flag `amd`
 
 If your project is using AMD (RequireJS) modules and you want to play with LMD - you can just enable flag `amd` and use your
