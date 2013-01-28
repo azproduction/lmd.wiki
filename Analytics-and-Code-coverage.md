@@ -102,6 +102,6 @@ First you have to add this parameters to tour module config
 
 `lmd server your_config`
 
-See [CLI].
+See [[CLI]].
 See [examples/demos/mock_chat](https://github.com/azproduction/lmd/tree/master/examples/demos/mock_chat) for demo. Or [examples/plugins/stats_coverage](https://github.com/azproduction/lmd/tree/master/examples/plugins/stats_coverage) for real example.
 
