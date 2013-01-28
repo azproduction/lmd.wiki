@@ -23,6 +23,7 @@
  
  * [[CLI]] - LMD command line interface
  * [[LMD API]] - Building from Node.js
+ * [[Watcher]] - Auto rebuilding
  * [Grunt.js LMD plugin](https://github.com/azproduction/grunt-lmd)
 
 ## Maintain
