@@ -71,3 +71,5 @@ return pewpew || ololo; // << added
 You may use more complex exports as `"exports": "require('$').noConflict(true)"` if you are exporting jQuery.
 
 **Note** Try not to use complex expressions!
+
+See [demo](http://azproduction.ru/lmd/examples/demos/backbone_lmd/), [code](https://github.com/azproduction/lmd/tree/master/examples/demos/backbone_lmd)
