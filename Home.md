@@ -1,5 +1,6 @@
  * [[Getting started]]
  * [Plugins references with examples](https://github.com/azproduction/lmd#lmd-plugins)
+ * [[LMD require]] - how LMD require works
 
 ## See examples
 
