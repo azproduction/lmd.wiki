@@ -1,6 +1,6 @@
 ## Simple explanation
 
-This 3 lines explains how the require works in most cases.
+This 3 lines explains how the require works in most cases. Require can work with modules as functions/module, strings and objects w/o any plugins.
 
 ```js
 function require(name) {
@@ -17,9 +17,10 @@ function require(name) {
  * if `module` !undefined
    * `module` is lazy - a string && `.startsWith('(function(')`
      * `module` become `Function('return ' + module)()`
-   * `module` is callable -> call that module, passing `require`, `exports` and `module` (`module.exports` === `exports`)
-     * cache `module.exports` under key `name`
-     * **return** `module.exports`
+   * `module` is callable 
+     * `module` become `module(require, exports, module) || module.exports`
+     * cache `module` under key `name`
+     * **return** `module`
    * `module` is not callable
      * cache `module` under key `name`
      * **return** `module`
