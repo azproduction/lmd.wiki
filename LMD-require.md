@@ -10,7 +10,8 @@ function require(name) {
 
 ## Complex explanation
 
- * If module under `name` is in cache - **return** `cache[name]`
+ * if `name in cache` 
+   * **return** `cache[name]`
  * `module` become `modules[name]`
  * if `module` !undefined and `module` is `@shortcut` then `name` become string "shortcut"
    * `module` become `modules[shortcut]`
