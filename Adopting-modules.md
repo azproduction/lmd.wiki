@@ -1,4 +1,4 @@
- - Module parameters: exports, require
+ - Module parameters: exports, require, bind
 
 If you are using jquery as in-package module or any other module without exports. LMD can easily convert it to LMD format.
 You may add `"exports"` and/or `"require"` to your module descriptor to notify LMD that this module should be converted to LMD format.
@@ -73,3 +73,41 @@ You may use more complex exports as `"exports": "require('$').noConflict(true)"`
 **Note** Try not to use complex expressions!
 
 See [demo](http://azproduction.ru/lmd/examples/demos/backbone_lmd/), [code](https://github.com/azproduction/lmd/tree/master/examples/demos/backbone_lmd)
+
+### Custom context (this)
+
+There is a modules that requires custom `this`, for example Bacon.js. And if you using jQuery as `jQuery.noConflict(true)` Bacon will "patch" global jQuery not yourjQuery made by `jQuery.noConflict(true)`... But there is a way to thange context of module!
+
+Config
+```js
+{
+    "modules": {
+        "jQuery": {
+            "path": "jquery.min.js",
+            "exports": "jQuery.noConflict(true)"
+        },
+
+        "bacon": {
+            "path": "bacon.js",
+            "bind": {
+                "jQuery": "jQuery"
+            },
+            "exports": "this.Bacon"
+        }
+    }
+}
+```
+
+LMD builder will add extra wrapper to that module to change context of the function
+```js
+function (require, module, exports) { // added by wrapper
+return (function () {                 // added by wrapper
+
+// 3-party module code
+
+return this.Bacon;                    // added by wrapper
+}).call({                             // added by wrapper
+    "jQuery": require("jQuery")       // added by wrapper
+});                                   // added by wrapper
+}                                     // added by wrapper
+```
