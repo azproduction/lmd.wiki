@@ -11,8 +11,8 @@ function require(name) {
 ## Complex explanation
 
  * If module under `name` is in cache - **return** `cache[name]`
- * lookup `modules` object 
- * If there is a module under `name` and this module is `@shortcut` then `name` become string "shortcut"
+ * `module` become `modules[name]`
+ * if `module` !undefined and `module` is `@shortcut` then `name` become string "shortcut"
    * `module` become `modules[shortcut]`
  * if `module` !undefined
    * `module` is lazy - a string && `.startsWith('(function(')`
