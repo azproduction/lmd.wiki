@@ -1,6 +1,5 @@
  * [[Getting started]]
  * [Plugins references with examples](https://github.com/azproduction/lmd#lmd-plugins)
- * [[LMD require]] - algorithm of LMD `require()`
 
 ## See examples
 
@@ -43,3 +42,6 @@
  * [[User-made plugins]] - how to add custom feature to LMD, like font loader
  * [[LMD Plugins overview]] - basis of LMD plugins: plugin format, sandbox structure and preprocessors
  * [[List of internal LMD events]] - list of events that LMD plugins uses to communicate
+
+## Further reading
+ * [[LMD require]] - algorithm of LMD `require()`
