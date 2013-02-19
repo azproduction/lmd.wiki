@@ -58,7 +58,7 @@ $ cat .lmd/index.lmd.json
 }
 
 # 4. Let's add our modules
-$ lmd up index --modules.main=js/main.js --modules.i18n=i18n/en.json --modules.name=tpls/name.html
+$ lmd up index --modules.main=js/main.js --modules.i18n=i18n/en.json --modules.template=tpls/name.html
 info:
 info:    Build `index` (.lmd/index.lmd.json) updated
 info:
