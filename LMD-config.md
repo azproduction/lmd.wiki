@@ -106,6 +106,7 @@ This is all-in-one lmd build config. Real one is much smaller.
     "node": true,
     "ie": true,
     "opera_mobile": true,
+    "file_protocol": true
 
     // ## Loaders features and optimizations
     "race": true,
