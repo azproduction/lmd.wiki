@@ -39,7 +39,7 @@ requirejs.config({
   * Than build lmd package `lmd config.json result.js`
   * Yahoo! - now you can use all LMD features (code coverage, stats) with your AMD modules!
 
-See [examples/demos/mock_chat/js/amd](https://github.com/azproduction/lmd/tree/rc-1.10.2/examples/demos/mock_chat/js/amd) for real example
+See [examples/demos/mock_chat/js/amd](https://github.com/azproduction/lmd/tree/master/examples/demos/mock_chat/js/amd) for real example
 
 #### Limitations
 
