@@ -10,6 +10,7 @@
 ## Configure
 
  * [[LMD config]] - all-in-one example
+   * [[LMD JavaScript config]] - if you want to write special config our just hate JSON - use `.lmd.js` format!
  * [[Supported modules]] - what kind of modules can LMD use
  * [[AMD modules]] - how to use AMD/RequireJS modules in LMD (how to migrate)
  * [[Adopting modules]] - how to add 3-party module, like jQuery or Backbone
