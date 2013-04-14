@@ -56,6 +56,15 @@ This is all-in-one lmd build config. Real one is much smaller.
             "exports": "require('$').noConflict(true)"
         },
 
+        // Multi path Adopted module
+        "jquery": {
+            "path": ["vendors/jquery.js", "vendors/jquery-plugin3.js", "vendors/jquery.*.js"],
+            "exports": "jQuery"
+        },
+
+        // Multi path CommonJS module
+        "backbone": ["vendors/backbone*.js"], // backbone + plugins
+
         "module_with_depends": {
             "path": "vendors/jquery.min.js",
             "depends": "*.lmd.json" // With mask -> vendors/jquery.min.lmd.json
