@@ -111,3 +111,38 @@ return this.Bacon;                    // added by wrapper
 });                                   // added by wrapper
 }                                     // added by wrapper
 ```
+
+### Milti path modules (jquery+plugins)
+
+Sometimes you need to use your favorite lib with plugins. And "true" modular way when each plugin is module is not convinient - each plugin is dependent on main library and you have to keep order manually.
+
+Eg. Doing this is not cool...
+```js
+var $ = require('$');
+require('$.plugin1');
+require('$.plugin2');
+require('$.plugin3');
+```
+
+Instead of doing that stuf, define module as multi-path module.
+```js
+{
+    "modules": {
+        "jquery": {
+            "path": ["vendors/fake_jquery.js", "vendors/fake_jquery-plugin3.js", "vendors/fake_jquery.*.js"],
+            "exports": "jQuery"
+        },
+
+        "backbone": ["vendors/backbone.js", "vendors/backbone.*.js"]
+    }
+}
+```
+
+And have fun!
+```js
+var $ = require('$');
+```
+
+You can use widcards and globbing to match multiply plugins.
+
+**IMPORTANT** If you want to keep modules in exact order - list them manually. Globbed files may appear in random order depend on Node.js version and you OS File Sistem.
