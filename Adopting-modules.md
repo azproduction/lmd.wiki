@@ -112,7 +112,7 @@ return this.Bacon;                    // added by wrapper
 }                                     // added by wrapper
 ```
 
-### Milti path modules (jquery+plugins)
+### Multi-path modules (jquery+plugins)
 
 Sometimes you need to use your favorite lib with plugins. And "true" modular way when each plugin is module is not convinient - each plugin is dependent on main library and you have to keep order manually.
 
