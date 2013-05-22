@@ -44,5 +44,10 @@
  * [[LMD Plugins overview]] - basis of LMD plugins: plugin format, sandbox structure and preprocessors
  * [[List of internal LMD events]] - list of events that LMD plugins uses to communicate
 
+## LMD and IDEs
+
+ * [LMD Autocomplete - lmd.scope.js file](https://gist.github.com/azproduction/5625720)
+ * [Configuring JavaScript Libraries in WebStorm](http://www.jetbrains.com/webstorm/webhelp/configuring-javascript-libraries.html)
+
 ## Further reading
  * [[LMD require]] - algorithm of LMD `require()`
