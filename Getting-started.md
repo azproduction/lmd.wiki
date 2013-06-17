@@ -79,7 +79,7 @@ Also you can manually create this file. `lmd create` is just small helper.
 ## 4. Let's add our modules
 
 ```bash
-$ lmd up index --modules.main=js/main.js --modules.i18n=i18n/en.json --modules.template=tpls/name.html
+$ lmd up index --modules.main=js/main.js --modules.i18n=i18n/en.json --modules.name=tpls/name.html
 info:
 info:    Build `index` (.lmd/index.lmd.json) updated
 info:
