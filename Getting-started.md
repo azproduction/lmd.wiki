@@ -1,3 +1,5 @@
+You can also watch "consolecast" of this example powered by ascii.io http://ascii.io/a/3616
+
 Lets create a simple project with LMD.
 
 ## Imagine that your dir structure is
