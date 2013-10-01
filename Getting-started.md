@@ -6,15 +6,15 @@ Lets create a simple project with LMD.
 
 ```bash
 getting_started/
-├── i18n/
+├── i18n
 │   ├── en.json
 │   └── ru.json
-├── index.html
-├── index.lmd.js
-├── js/
+├── js
 │   └── main.js
-└── tpls/
-    └── name.html
+├── tpls
+│   └── name.html
+├── index.html
+└── index.lmd.js
 ```
 
 ## 0. Install LMD
