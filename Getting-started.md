@@ -13,8 +13,8 @@ getting_started/
 │   └── main.js
 ├── tpls
 │   └── name.html
-├── index.html
-└── index.lmd.js
+└── index.html
+
 ```
 
 ## 0. Install LMD
