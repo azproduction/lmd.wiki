@@ -8,6 +8,7 @@ First add this parameters to tour module config
     "sourcemap": "../index.lmd.map",
     "sourcemap_inline": true,
     "sourcemap_www": "",
+    "sourcemap_url": "/index.lmd.map", // Specifies sourceMappingURL path
 
     "www_root": "../../../",
 ```
