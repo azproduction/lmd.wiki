@@ -5,14 +5,16 @@ Lets create a simple project with LMD.
 ## Imagine that your dir structure is
 
 ```bash
-+-getting_started/
-  +-i18n/
-  | +-en.json
-  +-js/
-  | +-main.js
-  +-tpls/
-  | +-name.html
-  +-index.html
+getting_started/
+├── i18n/
+│   ├── en.json
+│   └── ru.json
+├── index.html
+├── index.lmd.js
+├── js/
+│   └── main.js
+└── tpls/
+    └── name.html
 ```
 
 ## 0. Install LMD
