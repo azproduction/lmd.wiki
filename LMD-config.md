@@ -18,9 +18,10 @@ This is all-in-one lmd build config. Real one is much smaller.
                                                     // This field uses string interpolation
                                                     // "../index.lmd-1.0.1-rc3.js"
 
-    "sourcemap": "../index.lmd.map", // Relative path to the source map result file
-    "sourcemap_inline": true,        // Adds inline Source Map include statement
-    "sourcemap_www": "",             // Relative source map www location
+    "sourcemap": "../index.lmd.map",   // Relative path to the source map result file
+    "sourcemap_inline": true,          // Adds inline Source Map include statement
+    "sourcemap_www": "",               // Relative source map www location
+    "sourcemap_url": "/index.lmd.map", // Specifies sourceMappingURL path
 
     "www_root": "../../../",         // Relative path of the www root (where your index.html located)
 
