@@ -22,7 +22,7 @@ in default mode - without dumping modules
  - `data-version` - content in localStorage must match this version
  - `data-src` - fallback if version do not match or no localStorage or error or no content
 
-See [Live example LS of cache](http://azproduction.ru/lmd/examples/demos/mock_chat/index_cache.html)
+See [Live example of LS cache](http://azproduction.ru/lmd/examples/demos/mock_chat/index_cache.html)
 
 **Note**: `version` property from config and from `data-version` attribute must match to use code from localStorage!
 Yep! Each time you have to change config file and your html file!
