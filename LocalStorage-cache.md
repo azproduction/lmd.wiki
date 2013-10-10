@@ -22,8 +22,7 @@ in default mode - without dumping modules
  - `data-version` - content in localStorage must match this version
  - `data-src` - fallback if version do not match or no localStorage or error or no content
 
-See [examples/demos/basic/.lmd/index.production.lmd.json](https://github.com/azproduction/lmd/blob/master/examples/demos/basic/.lmd/index.production.lmd.json)
-and [examples/demos/basic](https://github.com/azproduction/lmd/tree/rc-1.10.2/examples/demos/basic) for details
+See [Live example LS of cache](http://azproduction.ru/lmd/examples/demos/mock_chat/index_cache.html)
 
 **Note**: `version` property from config and from `data-version` attribute must match to use code from localStorage!
 Yep! Each time you have to change config file and your html file!
