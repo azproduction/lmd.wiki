@@ -1,4 +1,4 @@
- - Property/Flag: `bundles`
+ - Property/Flag: `bundles`, `bundles_callback`
 
 Sometimes you need to separate your application into few big parts to optimize application startup performance. 
 
@@ -12,7 +12,7 @@ But you can join modules of options screen into one bundle and load bunch of mod
 
 **Example**
 
-1) Version without bundles
+This is version without bundles
 
 index.lmd.json
 ```js
@@ -35,12 +35,11 @@ index.lmd.json
 
 index.js
 ```js
-var OptionsView = require('optionsView');
 var optionsView = null;
 
 function showOptions() {
     if (!optionsView) {
-        optionsView = new OptionsView();
+        optionsView = new (require('optionsView'))();
         optionsView.$el.appendTo('body');
     }
 
@@ -51,7 +50,7 @@ function showOptions() {
 $('button').click(showOptions);
 ```
 
-2) Version with bundles
+Now you can move `optionsTemplate`, `optionsView` and `addressFormatter` into bundle by declaring "bundles" section in your config file. Bundle format is the same as LMD json config. You may define plugins, output file, use extends, mixins and so on. Now you need to declare this bundle in your modules section as shortcut or use direct url to your bundle. This is required because for LMD executable bundle is external resource (.dll) which can be moved to any location: another dir during project build, CDN or statics server.
 
 index.lmd.json
 ```js
@@ -61,12 +60,19 @@ index.lmd.json
 
     "modules": {
         "index": "index.js",
-
+        
+        // declare bundles as shortcut to relative resource
+        // you ay also use absolute paths like "@http://cdn/bundles/index-bundle-options.js"
         "bundle-options": "@index-bundle-options.js"
     },
 
+    // declare bundles section
+    // name of bundle is optional
+    // bundles section can be also an array on anonymous bundles
     "bundles": {
         "options": {
+            // define a bunch of modules
+            // you may also define "main" module and bundle loader will execute "main" module on load
             "modules": {
                 "optionsTemplate": "templates/options.html",
                 "optionsView": "views/options.js",
@@ -82,25 +88,36 @@ index.lmd.json
 }
 ```
 
+Now we need to update our `index.js` file and create `loadAndShowOptions()` function:
+
 index.js
 ```js
 var optionsView = null;
 
 function showOptions() {
-    if (optionsView) {
-        return optionsView.show();
+    if (!optionsView) {
+        optionsView = new (require('optionsView'))();
+        optionsView.$el.appendTo('body');
     }
-    require.bundle('bundle-options')
-    .pipe(function () {
-        if (!optionsView) {
-            optionsView = new OptionsView();
-            optionsView.$el.appendTo('body');
-        }
 
-        return optionsView.show();
-    });
+    optionsView.show();
+}
+
+function loadAndShowOptions() {
+    // you can also load bundle, using direct bundle url
+    // in our case this is 'index-bundle-options.js'
+    require.bundle('bundle-options').pipe(showOptions);
 }
 
 // This is rare user action
-$('button').click(showOptions);
+$('button').click(loadAndShowOptions);
 ```
+
+See [examples/features/bundles](https://github.com/azproduction/lmd/tree/master/examples/features/bundles) for example. [Live example](http://azproduction.github.io/lmd/examples/features/bundles/)
+
+**Note:**
+
+ - Bundle is external resource related to lmd executable. You need to use direct url to bundle or declare bundle as shortcut.
+ - Bundles can not be cached in localStorage, using `cache` plugin.
+ - Bundle (.dll) is simple jsonp file. [Example](https://github.com/azproduction/lmd/blob/master/examples/features/bundles/index-bundle-textarea.js#L2)
+ - Bundle "jsonp callback" is variable from build to build by default. But you can freeze it by defining `bundles_callback` property (eg `"bundles_callback": "_addBundle"`)
