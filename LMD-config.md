@@ -78,7 +78,24 @@ This is all-in-one lmd build config. Real one is much smaller.
         "i18n": "i18n.ru.json",
 
         // shortcuts for require.async("abstract_name") or .js() or .css()
-        "abstract_name": "@/path/to/real-file.js"
+        "abstract_name": "@/path/to/real-file.js",
+        
+        // if you are using globbing to define modules, but want to exclude some
+        // you may define excludedm modules with null
+        "this-is-excluded-module": null
+    },
+    // See wiki page about bundles for more info
+    // list of .dll-like module packs
+    // {} or array
+    "bundles": {
+        "optional": {
+            "modules": {
+                "optionalModule": "path/to/module.js"
+            },
+            // some plugins
+            "async": true
+        },
+        "optional2": "path/to/lmd.json"
     },
     "main": "main",         // a main module - content of that module will be called on start (no reason to eval)
     "global": "this",       // name of global object, passed to the lmd [default="this"]
