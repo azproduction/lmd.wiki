@@ -1,4 +1,4 @@
-Bu default LMD supports all these modules
+By default LMD supports all these modules
 
 ## Module - functions
 
