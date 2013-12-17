@@ -4,6 +4,8 @@ By default LMD supports all these modules
 
 ### CommonJS/Modules
 
+Default module type for LMD.
+
 ```javascript
 // @globals require module exports
 // CommonJS Module exports
