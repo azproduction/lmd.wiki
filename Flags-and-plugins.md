@@ -32,7 +32,7 @@ config | default | description | example | source
 `parallel` | false |  enables simultaneous loading `require.js([a, b, c], ..)` resources will be **executed in load order**! And passed to callback in list order. | [demo](http://lmdjs.org/examples/plugins/parallel/), [code](https://github.com/azproduction/lmd/tree/master/examples/plugins/parallel/)
 `promise` | false | Enables promise interface for all loaders `require.js('a.js').then()`. Value should be a string with path to promise constructor e.g. `"$.Deferred"` | [demo](http://lmdjs.org/examples/plugins/promise/), [code](https://github.com/azproduction/lmd/tree/master/examples/plugins/promise/)
 
-### Environment optimization
+### Environment-specific features
 
 config | default | description | example | source
 --- | --- | --- | --- | ---
@@ -63,3 +63,23 @@ config | default | description | example | source
 `stats_coverage` | false | It enables code coverage for all in-package modules, you can use list of module names to cover only modules in that list. | [demo](http://lmdjs.org/examples/plugins/stats_coverage/), [code](https://github.com/azproduction/lmd/tree/master/examples/plugins/stats_coverage/) | 
 `stats_coverage_async` | false | enables code coverage for all off-package function-modules for that option you can NOT use list of off-package module names. This options is VERY HEAVY +50Kb sources. Each async LMD module will be parsed and patched on the client - it may take A LOT of time | | 
 `stats_sendto` | false | It provides `require.stats.sendTo(host[, reportName])` function. It POSTs stats&coverage report to specified stats server. Should be true or url string. | | 
+
+### Source optimisations 
+
+config | default | description | example | source
+--- | --- | --- | --- | ---
+`optimize` | false | It will generate optimized version of all own plugins, but not your modules. | | 
+`pack` | false | It will minify all scripts using UglifyJS 1.x. It enables `optimize`. | | 
+`pack_options` | {} | Options of `pack`. Should be an object. [More info](https://github.com/mishoo/UglifyJS/blob/master/uglify-js.js#L8-L10) | | 
+`lazy` | false | Enables lazy interpretation of all modules. Modules will be turned into string and evaled on demand. |  | 
+
+### Config inheritance dependencies and mixins
+
+config | default | description | example | source
+--- | --- | --- | --- | ---
+
+## Config extras
+
+  * mixins - you can mix your build configs (eg `lmd build index+ru+dev`) to create your special builds. See [demo](http://lmdjs.org/examples/features/mixins/), [code](examples/features/mixins/)
+  * depends - your modules can have own depends. You can notify LMD by adding global "depends" paramenter or specify "depends" for each module. See [demo](http://lmdjs.org/examples/features/depends/), [code](examples/features/depends/)
+  * extends - your configs can inherit other configs (eg development extends production). See [demo](http://lmdjs.org/examples/features/extends/), [code](examples/features/extends/)
