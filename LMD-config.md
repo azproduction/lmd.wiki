@@ -1,4 +1,5 @@
 This is all-in-one lmd build config. Real one is much smaller.
+See also [[Flags and Plugins]] for all options listed in that config.
 
 ```javascript
 {
