@@ -2,7 +2,20 @@ By default LMD supports all these modules
 
 ## Module - functions
 
+### CommonJS/Modules
+
+```javascript
+// @globals require module exports
+// CommonJS Module exports
+// or exports.feature = function () {}
+module.exports = function(message) {
+    return message.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+};
+```
+
 ### Module as function declaration
+
+This format of module is deprecated. Use CommonJS/Modules instead.
 
 ```javascript
 function main(require) {
@@ -22,6 +35,8 @@ function main(require) {
 
 ### Module as function expression
 
+This format of module is deprecated. Use CommonJS/Modules instead.
+
 ```javascript
 (function (require/*, exports, module*/) {
     var escape = require('depB');
@@ -29,17 +44,6 @@ function main(require) {
         console.log(escape(message));
     }
 })
-```
-
-### CommonJS/Modules like Node.js
-
-```javascript
-// @globals require module exports
-// CommonJS Module exports
-// or exports.feature = function () {}
-module.exports = function(message) {
-    return message.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-};
 ```
 
 **Note**:
