@@ -1,10 +1,9 @@
  * [[Getting started]]
- * [Plugins references with examples](https://github.com/azproduction/lmd#lmd-plugins)
 
 ## See examples
 
  * [Demos](https://github.com/azproduction/lmd/tree/master/examples/demos) - few demo applications made with LMD. For example, using [Backbone.js](https://github.com/azproduction/lmd/tree/master/examples/demos/backbone_lmd)
- * [Plugins](https://github.com/azproduction/lmd/tree/master/examples/plugins) - examples for all LMD plugins. See to know how to use them.
+ * [Plugins](https://github.com/azproduction/lmd/tree/master/examples/plugins) - examples for all LMD plugins. See to know how to use them. See also [[Flags and Plugins]].
  * [Features](https://github.com/azproduction/lmd/tree/master/examples/features) - examples for special LMD features such as [interpolation](https://github.com/azproduction/lmd/tree/master/examples/features/interpolation), [glob](https://github.com/azproduction/lmd/tree/master/examples/features/glob) and more
 
 ## Configure
