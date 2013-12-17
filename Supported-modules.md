@@ -50,8 +50,8 @@ This format of module is deprecated. Use CommonJS/Modules instead.
 
 **Note**:
 
- - plain module will be wrapped by builder `(function (require, exports, module) {\n%code%\n})`
- - you can require plain off-package modules by declaring one of flags `async_plain` or `async_plainonly`
+ - CommonJS module will be wrapped by builder `(function (require, exports, module) {\n%code%\n})`
+ - you can require CommonJS off-package modules by declaring one of flags `async_plain` or `async_plainonly`
 
 ## Module - objects
 
