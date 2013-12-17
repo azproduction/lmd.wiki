@@ -77,9 +77,6 @@ config | default | description | example | source
 
 config | default | description | example | source
 --- | --- | --- | --- | ---
-
-## Config extras
-
-  * mixins - you can mix your build configs (eg `lmd build index+ru+dev`) to create your special builds. See [demo](http://lmdjs.org/examples/features/mixins/), [code](examples/features/mixins/)
-  * depends - your modules can have own depends. You can notify LMD by adding global "depends" paramenter or specify "depends" for each module. See [demo](http://lmdjs.org/examples/features/depends/), [code](examples/features/depends/)
-  * extends - your configs can inherit other configs (eg development extends production). See [demo](http://lmdjs.org/examples/features/extends/), [code](examples/features/extends/)
+`mixins` | [] | List of lmd configs to be mixed with current. You can mix your build configs (eg `lmd build index+ru+dev`) to create your special builds. | [demo](http://lmdjs.org/examples/features/mixins/), [code](examples/features/mixins/) | 
+`depends` | false | Property that enables dependencies lookup for each module. You can notify LMD by adding global "depends" parameter or specify "depends" for each module. Can be true or mask string e.g. "*.lmd.json" | [demo](http://lmdjs.org/examples/features/depends/), [code](examples/features/depends/) | 
+`extends` | false | Configs can inherit from another configs (eg development extends production). Should be a path string to another lmd config e.g `"prod.lmd.json"` | [demo](http://lmdjs.org/examples/features/extends/), [code](examples/features/extends/) | 
