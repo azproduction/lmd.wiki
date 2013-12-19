@@ -100,6 +100,8 @@ info:
 
 If you miss some modules or modules are not exist lmd info will print notifications. Everything is ok - lets build it `lmd build index`, run http server and [see what we get](http://lmdjs.org/examples/demos/getting_started/).
 
+Like Grunt.js? - You can build LMD packages using [grunt-lmd](https://github.com/azproduction/grunt-lmd) task.
+
 See also:
  * [Code of this example](https://github.com/azproduction/lmd/tree/master/examples/demos/getting_started)
  * [Bash/zsh completion](https://github.com/azproduction/lmd#bashzsh-completion)
