@@ -104,7 +104,7 @@ See also:
  * [Code of this example](https://github.com/azproduction/lmd/tree/master/examples/demos/getting_started)
  * [Bash/zsh completion](https://github.com/azproduction/lmd#bashzsh-completion)
  * How to define similar modules [in one line](https://github.com/azproduction/lmd/tree/master/examples/features/glob)
- * How to localize your build using [mixins]https://github.com/azproduction/lmd/tree/master/examples/features/mixins
+ * How to localize your build using [mixins](https://github.com/azproduction/lmd/tree/master/examples/features/mixins)
  * How to build [styles](https://github.com/azproduction/lmd/wiki/Styles-builder)
  * How to split your app into [bundles](https://github.com/azproduction/lmd/wiki/Bundles) and load them lazily
  * [List of available plugins](https://github.com/azproduction/lmd/wiki/Flags-and-plugins)
