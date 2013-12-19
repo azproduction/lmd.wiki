@@ -16,6 +16,7 @@
  * [[Adopting modules]] - how to add 3-party module, like jQuery or Backbone
  * [[Module sandbox]] - how to prevent module from using require
  * [[Module dependencies]] - how to configure if module has strong dependencies
+ * [[Styles builder]] - how to assemble css using lmd
  * [[Bundles]] - how to separate application into big parts and load bunch of modules on demand
  * [[LMD dir structure]] - what is in the `.lmd` dir
 
