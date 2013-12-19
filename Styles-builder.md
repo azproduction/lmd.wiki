@@ -76,3 +76,5 @@ Note:
  - LMD merges styles from mixins, deps and parent configs.
  - LMD excludes CSS duplicates
  - LMD optimizes css, using csso (flag `"optimize": true`)
+
+See also [demo](http://lmdjs.org/examples/features/styles/) and [code](https://github.com/azproduction/lmd/tree/master/examples/features/styles)
