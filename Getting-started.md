@@ -1,235 +1,110 @@
 You can also watch "consolecast" of this example powered by ascii.io http://ascii.io/a/3616
 
-Lets create a simple project with LMD.
+First of all install LMD and LMD CLI `npm install lmd -g`. LMD CLI is required to build package. This application `prompt()`s twitter login and prints link to twitter account with message in english.
 
-## Imagine that your dir structure is
+This is structure of our  application:
 
 ```bash
 getting_started/
 ├── i18n
-│   ├── en.json
-│   └── ru.json
+│   └── en.json
 ├── js
 │   └── main.js
 ├── tpls
-│   └── name.html
+│   └── link.html
 └── index.html
-
 ```
 
-## 0. Install LMD
+`i18n/en.json` - this is simple dict required for app localization :
 
-```bash
-$ npm install lmd -g
+```js
+// i18n/en.json
+{
+    "message": "Twitter profile of {link}"
+}
 ```
 
-## 1. List all files
+`tpls/link.html` - this is our twitter link template:
 
-```bash
-$ cat index.html
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Getting started with LMD</title>
-    </head>
-    <body>
-        <div id="name"></div>
-        <script src="index.lmd.js"></script>
-    </body>
-</html>
+```html
+<a href="http://twitter.com/{login}">@{login}</a>
+```
 
-$ cat js/main.js
+And this is main script which `prompt()`s user name and prints link to twitter:
+
+```js
+// js/main.js
 var i18n = require('i18n'),
-    name = require('name');
+    link = require('tpls/link');
 
-document.getElementById('name').innerHTML = name.replace('#{name}', i18n.name.replace('#', prompt('Your name', '')));
+var login = prompt('Twitter login', 'twitter') || 'twitter', html;
 
-$ cat i18n/en.json
-{
-    "name": "My name is #"
-}
+html = link.replace(/{login}/g, login);
+html = i18n.message.replace(/{link}/g, html);
+document.getElementById('link').innerHTML = html;
 ```
 
-## 2. Setup lmd
+To assemble all this files into one bundle we should create a `.lmd/index.lmd.json` file which will tell LMD that it should execute `js/main.js` on start and this build contains all required files and that `i18n` module is `i18n/en.json` and so on.
 
-```bash
-$ lmd init
-info:
-info:    .lmd initialised
-info:
-$ ls -a
-.lmd       i18n       index.html js         tpls
-```
-
-`lmd init` == `mkdir .lmd`
-
-## 3. Create build config
-
-```bash
-$ lmd create index
-info:
-info:    Build `index` (.lmd/index.lmd.json) created
-info:
-$ cat .lmd/index.lmd.json
+```js
+// .lmd/index.lmd.json
 {
+    // It is better to name your builds.
+    "name": "Link to twitter account",
+    // Define root of build. Default is dirname of current build file.
     "root": "../",
-    "output": "index.lmd.js",
-    "modules": {},
-    "main": "main"
-}
-```
-Also you can manually create this file. `lmd create` is just small helper.
-
-## 4. Let's add our modules
-
-```bash
-$ lmd up index --modules.main=js/main.js --modules.i18n=i18n/en.json --modules.name=tpls/name.html
-info:
-info:    Build `index` (.lmd/index.lmd.json) updated
-info:
-info:    These options are changed:
-info:
-info:      modules  {"main":"js/main.js","i18n":"i18n/en.json","template":"tpls/name.html"}
-info:
-```
-
-You can manually edit this file. `lmd up(date)` is just small helper.
-
-## 5. Let's tweak a bit
-
-Disable ie optimisations! Enable verbose logs, warnings and module compression!
-
-```bash
-$ lmd up index --no-ie --warn --log --pack --no-lazy
-info:
-info:    Build `index` (.lmd/index.lmd.json) updated
-info:
-info:    These options are changed:
-info:
-info:      ie    false
-info:      warn  true
-info:      log   true
-info:      pack  true
-info:      lazy  false
-info:
-```
-
-## 6. Time to build LMD Package!
-
-```bash
-$ lmd build index
-info:    Building `index` (.lmd/index.lmd.json)
-info:    Writing LMD Package to index.lmd.js
-```
-
-## 7. Let's start HTTP server and see results
-
-To run `http-server` install it - `$ npm install http-server -g` 
-
-```bash
-$ http-server
-Starting up http-server, serving ./ on port: 8080
-http-server successfully started: http://localhost:8080
-Hit CTRL-C to stop the server
-```
-
-Browse `http://localhost:8080` to see the result.
-
-## 8. Let's start LMD Watcher
-
-```bash
-$ lmd watch index
-info:    Now watching 4 module files. Ctrl+C to stop
-info:    Rebuilding...
-info:    Writing LMD Package to index.lmd.js
-```
-
-## 9. Change i18n/en.json a bit...
-
-And voila! LMD Watcher automatically rebuilds your index.lmd.js file
-
-```bash
-info:    Change detected in en.json at Thu Oct 25 2012 22:11:19 GMT+0600 (ALMT) Rebuilding...
-info:    Writing LMD Package to index.lmd.js
-```
-
-## 10. You can use mixins to create multiply builds with only few configs
-
-```bash
-$ cat .lmd/ru.lmd.json
-{
-    "root": "../i18n/",
+    // Modules section is kind of file-fs to module-fs map.
     "modules": {
-        "i18n": "ru.json"
-    }
+        "i18n": "i18n/en.json",
+        "tpls/link": "tpls/link.html",
+        "main": "js/main.js"
+    },
+    // Tell lmd that it should execute main module on start.
+    "main": "main",
+    // And there LMD will print scripts bundle. Default is stdout.
+    "output": "index.lmd.js"
 }
-
-$ cat i18n/ru.json
-{
-    "name": "Ваше имя #"
-}
 ```
 
-## 11. add +mixin+another_mixin... and change output
+To see al available build in `getting_started` you can use `lmd ls` command. And see what we will get before build you can use `lmd info index` command, which in our case will print:
 
-```bash
-$ lmd build index+ru --output=index-ru.lmd.js
-info:    Building `index` (.lmd/index.lmd.json)
-info:    Extra mixins ./ru.lmd.json
-info:    Writing LMD Package to index-ru.lmd.js
 ```
-
-## 12. Doubt the result of a build? 
-
-You can make "dry-build" with `lmd info`
-
-```bash
-$ lmd info index+ru --output=index-ru.lmd.js --deep
-```
-
-And LMD info will print detailed report
-
-```bash
-info:    
+info:
 info:    LMD Package `index` (.lmd/index.lmd.json)
-info:    
-info:    Basic build with `en` locale by default
-info:    
+info:
+info:    Link to twitter account
+info:
 info:    Modules (3)
-info:    
-info:    name depends type   lazy greedy coverage sandbox 
-info:    main ✘       plain  ✘    ✘      ✘        ✘       
-info:    i18n ✘       json   ✘    ✘      ✘        ✘       
-info:    name ✘       string ✘    ✘      ✘        ✘       
-info:    
+info:
+info:    name      depends type   lazy greedy coverage sandbox bundle
+info:    i18n      ✘       json   ✘    ✘      ✘        ✘       ✘
+info:    tpls/link ✘       string ✘    ✘      ✘        ✘       ✘
+info:    main      ✘       plain  ✘    ✘      ✘        ✘       ✘
+info:
 info:    Module Paths, Depends and Features
-info:    
-info:    main  <- /lmd/examples/demos/getting_started/js/main.js
+info:
+info:    i18n       <- /Users/azproduction/Projects/lmd/examples/demos/getting_started/i18n/en.json
+info:    tpls/link  <- /Users/azproduction/Projects/lmd/examples/demos/getting_started/tpls/link.html
+info:    main       <- /Users/azproduction/Projects/lmd/examples/demos/getting_started/js/main.js
 info:     +-i18n
-info:     +-name
-info:    
-info:    i18n  <- /lmd/examples/demos/getting_started/i18n/ru.json
-info:    name  <- /lmd/examples/demos/getting_started/tpls/name.html
-info:    
-info:    Flags
-info:    
-info:    ie    ✘
-info:    pack  ✔
-info:    lazy  ✘
-info:    
+info:     +-tpls/link
+info:
 info:    Paths
-info:    
-info:    root      /lmd/examples/demos/getting_started/
-info:    output    /lmd/examples/demos/getting_started/index-ru.lmd.js
-info:    www_root  ✘
-info:    
+info:
+info:    root           /Users/azproduction/Projects/lmd/examples/demos/getting_started/
+info:    output         /Users/azproduction/Projects/lmd/examples/demos/getting_started/index.lmd.js
+info:    styles_output  /dev/null
+info:    www_root       ✘
+info:
 ```
 
-## 13. You can run watch with mixins too
+If you miss some modules or modules are not exist lmd info will print notifications. Everything is ok - lets build it `lmd build index`, run http server and [see what we get](http://lmdjs.org/examples/demos/getting_started/).
 
-```bash
-$ lmd watch index+ru --output=index-ru.lmd.js
-```
-
-Browse demo [getting_started](https://github.com/azproduction/lmd/tree/master/examples/demos/getting_started) for that project.
-See also [Bash/zsh completion](https://github.com/azproduction/lmd#bashzsh-completion).
+See also:
+ * [Code of this example](https://github.com/azproduction/lmd/tree/master/examples/demos/getting_started)
+ * [Bash/zsh completion](https://github.com/azproduction/lmd#bashzsh-completion)
+ * How to define similar modules in one line
+ * How to localize your build using mixins
+ * How to build styles
+ * How to split your app into bundles and load them lazily
+ * List of available plugins
