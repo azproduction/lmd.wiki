@@ -61,5 +61,5 @@ Assume that full path of our module is `/Users/azproduction/glob/js/views/user.i
  * `subdir` - `Array|String` a path releated to `"root"`: `['views', 'js']` with `toString()` of `"js/views/"`. If path is empty `toString()` will return an empty string.
 
 See also:
- * [Code of this example](https://github.com/azproduction/lmd/tree/master/examples/features/glob).
+ * [Code of this example](https://github.com/azproduction/lmd/tree/master/examples/features/glob)
  * [[LMD JavaScript config]] 
