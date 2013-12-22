@@ -1,4 +1,4 @@
-Simple way to declare module in LMD build is simple `"name": "path"` expression in `"modules"` section. It is ok if your app consists of few modules, but if it grows it is not convenient to declare each module.
+A simple way to declare module in LMD build is `"name": "path"` expression in `"modules"` section. It is ok if your app consists of few modules, but if it grows it is not convenient to declare each module.
 
 Assume that your app tree is:
 ```sh
