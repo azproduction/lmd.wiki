@@ -37,7 +37,7 @@ To define all modules like `dirname/filename` you can just write single expressi
 }
 ```
 
-LMD will find all modules matches [glob pattern](https://github.com/isaacs/node-glob#comparisons-to-other-fnmatchglob-implementations) `*/*.{js,html}` and declare each of them using [underscore-style naming template](http://lodash.com/docs#template) `"<%= dir[0] %>/<%= file %>"`.
+LMD will find all modules matches [glob pattern](https://github.com/isaacs/node-glob#comparisons-to-other-fnmatchglob-implementations) `*/*.{js,html}` and declares each of them using [underscore-style naming template](http://lodash.com/docs#template) `"<%= dir[0] %>/<%= file %>"`.
 
 And if you want to declare your modules in more expressive style like `itemTemplate` or `mainRouter` you can also use naming template:
 
