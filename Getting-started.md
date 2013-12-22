@@ -55,7 +55,7 @@ To assemble all this files into one bundle we should create a `.lmd/index.lmd.js
     "root": "../",
     // Modules section is kind of file-fs to module-fs map.
     "modules": {
-        // We define module using "key": "value"
+        // You can define module using "key": "value"
         "i18n": "i18n/en.json",
         // Or find all .js files in js/ and declare all files as modules using file name
         // In our case it will match only one module "main"
