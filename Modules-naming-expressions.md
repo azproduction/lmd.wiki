@@ -41,9 +41,13 @@ LMD will find all modules matches [glob pattern](https://github.com/isaacs/node-
 
 ### Template variables
 
-Assume that full path of our module is `/Users/azproduction/glob/js/views/user.js`. LMD will extract some parts of this file and pass them into naming template: 
+Assume that full path of our module is `/Users/azproduction/glob/js/views/user.ie.js` and build `"root"` is `/Users/azproduction/glob`. LMD will extract some parts of this file and pass them into naming template: 
 
- * `*`
- * `dir`
- * `file`
- * `ext`
+ * `*` - alias to `<%= file %>`
+ * `dir` - `Array` of reversed sub-directories: `['views', 'js', 'glob', 'azproduction', 'Users']`
+ * `ext` - `String` the last file extension without `.`: `js`
+ * `file` - `String` file name: `user.ie` 
+ * `basename` - `String` path.baseneme: `/Users/azproduction/glob/js/view`
+ * `subdir` - `Array|String` a path releated to `"root"`: `['views', 'js']` with `toString()` of `"js/views/"`. If path is empty `toString()` will return an empty string.
+
+See [code](https://github.com/azproduction/lmd/tree/master/examples/features/glob) of this example.
