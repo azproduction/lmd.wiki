@@ -55,9 +55,13 @@ To assemble all this files into one bundle we should create a `.lmd/index.lmd.js
     "root": "../",
     // Modules section is kind of file-fs to module-fs map.
     "modules": {
+        // We define module using "key": "value"
         "i18n": "i18n/en.json",
-        "tpls/link": "tpls/link.html",
-        "main": "js/main.js"
+        // Or find all .js files in js/ and declare all files as modules using file name
+        // In our case it will match only one module "main"
+        "*": "js/*.js",
+        // It is possible to use complex naming expression to find and define all templates
+        "<%= dir[0] %>/<%= file %>": "tpls/*.html"
     },
     // Tell lmd that it should execute main module on start.
     "main": "main",
@@ -65,6 +69,8 @@ To assemble all this files into one bundle we should create a `.lmd/index.lmd.js
     "output": "index.lmd.js"
 }
 ```
+
+See also [[Modules Naming Expressions]]
 
 To see al available build in `getting_started` you can use `lmd ls` command. And see what we will get before build you can use `lmd info index` command, which in our case will print:
 
