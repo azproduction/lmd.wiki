@@ -72,7 +72,7 @@ To assemble all this files into one bundle we should create a `.lmd/index.lmd.js
 
 See also [[Modules Naming Expressions]]
 
-To see al available build in `getting_started` you can use `lmd ls` command. And see what we will get before build you can use `lmd info index` command, which in our case will print:
+To see all available builds in `getting_started` you can use `lmd ls` command. To see what you will get before build you can use `lmd info index` command, which in our case will print:
 
 ```
 info:
