@@ -119,5 +119,5 @@ See [examples/features/bundles](https://github.com/azproduction/lmd/tree/master/
 
  - Bundle is external resource related to lmd executable. You need to use direct url to bundle or declare bundle as shortcut.
  - Bundles can not be cached in localStorage, using `cache` plugin.
- - Bundle (.dll) is simple jsonp file. [Example](https://github.com/azproduction/lmd/blob/master/examples/features/bundles/index-bundle-textarea.js#L2)
+ - Bundle (.dll) is simple jsonp file. [Example](https://github.com/azproduction/lmd/blob/master/examples/features/bundles/index.textarea.js#L2)
  - Bundle "jsonp callback" is variable from build to build by default. But you can freeze it by defining `bundles_callback` property (eg `"bundles_callback": "_addBundle"`)
