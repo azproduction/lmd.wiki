@@ -40,7 +40,6 @@ config | default | description | example | source
 `node` | false | set true if LMD package will run as Node.js script. | [demo](http://lmdjs.org/examples/plugins/node/), [code](https://github.com/azproduction/lmd/tree/master/examples/plugins/node/) | [node.js](https://github.com/azproduction/lmd/blob/master/src/plugin/node.js)
 `ie` | **true** | set false if script will run only in modern browsers |  | [ie.js](https://github.com/azproduction/lmd/blob/master/src/plugin/ie.js)
 `opera_mobile` | false | set true if LMD package will run in Opera Mobile |  | 
-`file_protocol` | false | set to true if LMD package itself or it parts will be loaded using `file://` protocol |  | 
 
 ### Extra module types
 
