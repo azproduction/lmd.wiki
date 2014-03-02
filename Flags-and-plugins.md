@@ -2,7 +2,7 @@
 
 config | default | description | example | source
 --- | --- | --- | --- | ---
-`async` | false | Provides `require.async()` function. if modules uses external modules set this to true. | [demo](http://lmdjs.org/examples/plugins/async/), [code](https://github.com/azproduction/lmd/tree/master/examples/plugins/async/) | [async.js](https://github.com/azproduction/lmd/blob/master/src/plugin/async.js)
+`async` | false | Provides `require.async()` function. Requires external module that is out of bundle. If modules uses external modules set this to true. | [demo](http://lmdjs.org/examples/plugins/async/), [code](https://github.com/azproduction/lmd/tree/master/examples/plugins/async/) | [async.js](https://github.com/azproduction/lmd/blob/master/src/plugin/async.js)
 `async_plain` | false | This is option of `async`. It enables async require of both CommonJS modules and function-modules | | 
 `async_plainonly` | false | This is option of `async`. If you are using only plain CommonJS modules enable that flag instead of `async_plain`.  | [demo](http://lmdjs.org/examples/plugins/async_plainonly/), [code](https://github.com/azproduction/lmd/tree/master/examples/plugins/async_plainonly/)  | 
 `preload` | false | Provides `require.preload()` function. This plugins is similar to `async`, it only caches modules without executing them. | [demo](http://lmdjs.org/examples/plugins/preload/), [code](https://github.com/azproduction/lmd/tree/master/examples/plugins/preload/) | [preload.js](https://github.com/azproduction/lmd/blob/master/src/plugin/preload.js)
@@ -28,7 +28,7 @@ config | default | description | example | source
 
 config | default | description | example | source
 --- | --- | --- | --- | ---
-`race` | false | set true if you are loads the same resources simultaneously | | [race.js](https://github.com/azproduction/lmd/blob/master/src/plugin/race.js)
+`race` | false | set true if you are loading the same resources simultaneously | | [race.js](https://github.com/azproduction/lmd/blob/master/src/plugin/race.js)
 `parallel` | false |  enables simultaneous loading `require.js([a, b, c], ..)` resources will be **executed in load order**! And passed to callback in list order. | [demo](http://lmdjs.org/examples/plugins/parallel/), [code](https://github.com/azproduction/lmd/tree/master/examples/plugins/parallel/) | [parallel.js](https://github.com/azproduction/lmd/blob/master/src/plugin/parallel.js)
 `promise` | false | Enables promise interface for all loaders `require.js('a.js').then()`. Value should be a string with path to promise constructor e.g. `"$.Deferred"` | [demo](http://lmdjs.org/examples/plugins/promise/), [code](https://github.com/azproduction/lmd/tree/master/examples/plugins/promise/) | [promise.js](https://github.com/azproduction/lmd/blob/master/src/plugin/promise.js)
 
