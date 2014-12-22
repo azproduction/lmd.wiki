@@ -2,7 +2,7 @@ LMD can generate source map for your modules.
 
 **Example**
 
-First add this parameters to tour module config
+First add this parameters to your module config
 
 ```
     "sourcemap": "../index.lmd.map",
