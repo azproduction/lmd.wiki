@@ -1,4 +1,6 @@
-You can also watch "consolecast" of this example http://asciinema.org/a/6813
+You can watch asciicast of this example:
+
+[![asciicast](https://asciinema.org/a/6813.png)](https://asciinema.org/a/6813)
 
 First of all install LMD and LMD CLI `npm install lmd -g`. LMD CLI is required to build package. This application `prompt()`s twitter login and prints link to twitter account with message in english.
 
